@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расписание колледжа</title>
+    <link rel="stylesheet" href="../styles/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="logo">Расписание колледжа</h1>
+        </div>
+        <div class="header-right">
+            <button class="btn-settings">
+                <i class="fas fa-cog"></i> Настройки
+            </button>
+            <button class="btn-login" id="loginBtn">
+                <i class="fas fa-sign-in-alt"></i> Войти
+            </button>
+        </div>
+    </header>
+
+    <!-- Боковое меню -->
+    <div class="side-menu" id="sideMenu">
+        <div class="menu-header">
+            <button class="menu-close" id="menuClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="profile-section">
+            <div class="profile-img">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <p class="profile-name">Профиль пользователя</p>
+            <button class="btn-profile">Перейти в профиль</button>
+        </div>
+        <div class="menu-items">
+            <div class="menu-item">
+                <i class="fas fa-users-cog"></i>
+                <span>Права доступа</span>
+                <div class="admin-users">
+                    <p>Администраторы:</p>
+                    <ul>
+                        <li>Иванов А.И.</li>
+                        <li>Петрова М.С.</li>
+                        <li>Сидоров К.Д.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="menu-item">
+                <i class="fas fa-sliders-h"></i>
+                <span>Настройки</span>
+                <p class="settings-info">Настройки интерфейса и уведомлений</p>
+            </div>
+        </div>
+    </div>
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- Основное содержимое -->
+    <main class="main-content">
+        <div class="container">
+            <div class="calendar-header">
+                <h2><i class="far fa-calendar-alt"></i> Календарь событий</h2>
+                <div class="current-date" id="currentDate"></div>
+            </div>
+            
+            <!-- Календарь -->
+            <div class="calendar">
+                <div class="calendar-controls">
+                    <button id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                    <h3 id="monthYear"></h3>
+                    <button id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="weekdays">
+                    <div>Пн</div>
+                    <div>Вт</div>
+                    <div>Ср</div>
+                    <div>Чт</div>
+                    <div>Пт</div>
+                    <div>Сб</div>
+                    <div>Вс</div>
+                </div>
+                <div class="calendar-days" id="calendarDays"></div>
+            </div>
+            
+            <!-- События дня -->
+            <div class="events-section">
+                <h3><i class="far fa-calendar-check"></i> События на <span id="selectedDate"></span></h3>
+                <div class="events-list" id="eventsList">
+                    <p class="no-events">Выберите дату для просмотра событий</p>
+                </div>
+                
+                <!-- Таймер до события -->
+                <div class="timer-section" id="timerSection">
+                    <h3><i class="fas fa-hourglass-half"></i> Таймер до события</h3>
+                    <div class="timer" id="timer">
+                        <div class="timer-unit">
+                            <span id="days">00</span>
+                            <small>Дней</small>
+                        </div>
+                        <div class="timer-unit">
+                            <span id="hours">00</span>
+                            <small>Часов</small>
+                        </div>
+                        <div class="timer-unit">
+                            <span id="minutes">00</span>
+                            <small>Минут</small>
+                        </div>
+                        <div class="timer-unit">
+                            <span id="seconds">00</span>
+                            <small>Секунд</small>
+                        </div>
+                    </div>
+                    <p class="event-title" id="nextEventTitle"></p>
+                </div>
+                
+                <!-- Кнопка добавления события -->
+                <div class="add-event-section">
+                    <button class="btn-add-event" id="addEventBtn">
+                        <i class="fas fa-plus-circle"></i> Добавить событие
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Модальное окно добавления события -->
+            <div class="modal" id="eventModal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Добавление события</h3>
+                        <button class="modal-close" id="modalClose">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <p id="modalMessage">Вы выбрали дату <span id="modalDate"></span> для добавления события.</p>
+                        <div class="admin-alert" id="adminAlert">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <p>У ВАС НЕТ ПРАВ АДМИНИСТРАТОРА</p>
+                            <p>Для добавления событий обратитесь к администратору системы.</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="eventTitle">Название события:</label>
+                            <input type="text" id="eventTitle" placeholder="Введите название события" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label for="eventTime">Время события:</label>
+                            <input type="time" id="eventTime" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label for="eventDescription">Описание:</label>
+                            <textarea id="eventDescription" rows="3" placeholder="Описание события" disabled></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn-cancel" id="cancelBtn">Отмена</button>
+                        <button class="btn-submit" id="submitBtn" disabled>Добавить событие</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>О сайте</h4>
+                <p>Система расписания событий колледжа. Все права защищены &copy; 2023</p>
+                <a href="#" class="footer-link">Подробнее о сервисе</a>
+            </div>
+            <div class="footer-section">
+                <h4>Контакты поддержки</h4>
+                <p><i class="fas fa-envelope"></i> support@college-schedule.ru</p>
+                <p><i class="fas fa-phone"></i> +7 (XXX) XXX-XX-XX</p>
+                <p><i class="fas fa-clock"></i> Пн-Пт: 9:00-18:00</p>
+            </div>
+            <div class="footer-section">
+                <h4>Быстрые ссылки</h4>
+                <a href="#" class="footer-link">Главная страница</a>
+                <a href="#" class="footer-link">Описание сервиса</a>
+                <a href="#" class="footer-link">Функционал системы</a>
+                <a href="#" class="footer-link">Форма ввода данных</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Сайт расписания колледжа | Версия 1.0</p>
+        </div>
+    </footer>
+
+    <script src="../scripts/script.js"></script>
+</body>
+</html>
